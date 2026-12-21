@@ -82,3 +82,7 @@ Lacking a convergence check or strict step ceiling, the model concluded that its
 * **Path Entropy is Low:** 95% or more of customer payloads map to known paths. Writing deterministic code (or a static DAG with lightweight conditional logic) eliminates hallucinations, reduces token overhead, and drastically simplifies integration testing.
 
 Agents are strictly reserved for low-frequency, high-ambiguity workflows where the problem space cannot be pre-computed into deterministic routes."
+
+## Recommended Video References
+
+- [Machine Learning Engineering for Production LLM Agents (Short)](https://www.youtube.com/shorts/nd8_yyBrtdo)

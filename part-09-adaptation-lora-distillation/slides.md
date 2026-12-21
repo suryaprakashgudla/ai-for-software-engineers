@@ -235,3 +235,8 @@ Ticket Context + Chunks ──────────────────�
 * LoRA Handles Form and Function: We fine-tune a small open-source model (such as an 8B engine) using LoRA. The training dataset does not attempt to memorize facts; instead, it trains on input/output pairs that demonstrate how to interpret stack traces, how to cross-reference retrieved documentation snippets, and how to emit strictly formatted JSON payloads for internal ticket actions.
 
 This hybrid approach minimizes context window sizes, keeps inference latencies under 400ms, bounds cloud expenses, and enables instant documentation updates without model retraining."
+
+## Recommended Video References
+
+- [LoRA & QLoRA Fine-tuning Explained In-Depth](http://www.youtube.com/watch?v=t1caDsMzWBk) — Mark Hennings
+- [LoRA vs QLoRA vs Distillation — Which Fine-Tuning Actually Wins?](http://www.youtube.com/watch?v=3bx51UBp2tM) — Neural AI Flair

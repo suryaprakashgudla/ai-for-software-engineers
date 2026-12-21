@@ -280,3 +280,7 @@ Phase 3: Automated Canary Ramp (5% -> 25% -> 50% -> 100%)
     [ ] Configure automated rollbacks tied to schema validation drops and TPOT degradation.
     [ ] Build externalized, provider-agnostic fallback paths to protect Core 99.95% SLAs.
 ```
+
+## Recommended Video References
+
+- [vLLM, KV Cache, PagedAttention and Continuous Batching](https://www.youtube.com/watch?v=DNrIu_EZz5k) — TheCefex

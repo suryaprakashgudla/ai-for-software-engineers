@@ -151,3 +151,8 @@ Every tool invocation executes under an authenticated user context passed out-of
 ### **4\. Asynchronous Human-in-the-Loop (HITL) for Side Effects**
 
 "For destructive mutations or financial actions above defined thresholds, the agent cannot execute actions synchronously. Instead, the model only proposes a staged action record. The state change is held in a pending state until an authorized human operator or the authenticated user provides explicit confirmation through a secure UI channel."
+
+## Recommended Video References
+
+- [Structured Output from LLMs: Grammars, Regex, and State Machines](http://www.youtube.com/watch?v=xpvFinvqRCA) — Efficient NLP
+- [Structured Outputs and Constrained Decoding for LLMs](http://www.youtube.com/watch?v=yKk5rsOKmxg) — Multi-Agent Academy

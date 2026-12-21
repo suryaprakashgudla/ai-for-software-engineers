@@ -103,3 +103,9 @@ After the final layer produces logits over the vocabulary, softmax turns them in
   * Latency split: Is 2s total completion or TTFT with streaming—and how big is the average prompt \+ retrieved context (prefill cost)?  
   * Actionability: Is this read-only triage/tagging or state-changing (refunds/routing), where schema validation and HITL gates are mandatory?  
   * Failure budget: What is the fallback when the primary model times out or rate-limits (cached taxonomy, keyword queue, or async worker)?
+
+## Recommended Video References
+
+- [How LLM Inference Actually Works (Prefill, Decode, KV Cache)](https://www.youtube.com/watch?v=XdNfTzu6iCU&vl=hi) — AtoZofSoftwareEngineering
+- [Deep Dive into LLMs like ChatGPT](https://www.youtube.com/watch?v=7xTGNNLPyMI) — Andrej Karpathy
+- [Intro to Large Language Models](https://www.youtube.com/watch?v=zjkBMFhNj_g) — Andrej Karpathy

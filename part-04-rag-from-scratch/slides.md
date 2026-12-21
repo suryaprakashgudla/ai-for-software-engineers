@@ -180,3 +180,8 @@ Steps for graceful drainage...
    * Implement structural or parent-child chunking: Store small leaf chunks for retrieval matching, but return the parent section/block to the LLM for synthesis.  
 4. Verify Metadata Pre-Filtering:  
    * Check if the missing policy exceptions reside in specific restricted HR directories or non-standard file types. Verify whether tenant ACL filters or directory paths are inadvertently dropping valid passages during candidate retrieval.
+
+## Recommended Video References
+
+- [Hybrid Search BM25 + HNSW Vector Embedding Search](https://www.youtube.com/watch?v=JD68akKty_s)
+- [BM25 + Vector Search + RRF | RAG Full Course #11](https://www.youtube.com/watch?v=cWnK-x62p_4)

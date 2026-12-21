@@ -228,3 +228,8 @@ Vision Heuristics           │
 * **Split Vision from Reasoning:** Run a deterministic Stage-1 preprocessing pipeline (using LayoutLM, open-source OCR engines, or fine-tuned compact vision models) to handle layout extraction, coordinate extraction, and signature validation. This runs cheaply on commodity CPU instances or small accelerators (L4/T4).  
 * **Text-Only High-Density Reasoning:** Forward the structured, clean markdown tables and extracted text to a significantly smaller text-only model (e.g., quantized 8B or 14B model) or a compliant hybrid cloud endpoint (e.g., zero-data-retention VPC deployments).  
 * **Result:** Lowers hardware footprint by 80–90%, eliminates quantization collapse on financial table cells, and ensures signatures are validated using precise visual detection instead of generative hallucination.
+
+## Recommended Video References
+
+- [Why vLLM? Understanding Continuous Batching & PagedAttention](https://www.youtube.com/watch?v=3yMzldAqSRw)
+- [vLLM PagedAttention visualized](https://www.youtube.com/watch?v=lx4FhswMOTU)

@@ -167,3 +167,8 @@ Debugging LLMs requires deep context—engineers need to see the exact retrieved
 * Engineers do not have default access to the Secure Payload Vault.  
 * If a production bug cannot be resolved via tokenized traces, an on-call engineer initiates a privileged time-bounded "break-glass" request.  
 * All access events to raw traces are logged to an immutable security audit stream.
+
+## Recommended Video References
+
+- [Guardrails and Observability for absolute Begineers](http://www.youtube.com/watch?v=8E-zmt_JxDc) — Divesh Jadhwani
+- [LLM Evaluations for Absolute Beginners](http://www.youtube.com/watch?v=uNivMvEeJgk) — Divesh Jadhwani

@@ -283,3 +283,8 @@ func HandleRefund(ctx context.Context, args RefundArgs) (*RefundResult, error) {
 | **5:15 \- 7:00** | Root-cause breakdown of a duplicate payout failure. Production architecture showing read replicas, row-level security, and audit logs. | Auth boundaries, zero super-admin keys, sanitized model error contracts, and interview patterns. |
 
 ---
+
+## Recommended Video References
+
+- [Tool Calling VS MCP in AI Agents | Model Context Protocol Explained](https://www.youtube.com/watch?v=TlIOk8VuEBU)
+- [Handle remote tool calling with Model Context Protocol](https://www.youtube.com/watch?v=L6AOminMyEs)
