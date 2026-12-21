@@ -1,4 +1,4 @@
-# **Part 3: Prompting & Structured Outputs**
+﻿# **Part 3: Prompting & Structured Outputs**
 
 A complete production engineering study guide, visual architecture breakdown, failure recovery lab, staff-level interview drill, and synchronized pacing script for backend teams and engineering leadership.
 
@@ -151,31 +151,3 @@ Every tool invocation executes under an authenticated user context passed out-of
 ### **4\. Asynchronous Human-in-the-Loop (HITL) for Side Effects**
 
 "For destructive mutations or financial actions above defined thresholds, the agent cannot execute actions synchronously. Instead, the model only proposes a staged action record. The state change is held in a pending state until an authorized human operator or the authenticated user provides explicit confirmation through a secure UI channel."
-
-# **Section 5: Voiceover & Production Video Script**
-
-*Pacing: Measured, deliberate, professional. Deliver with the calm, authoritative tone of a principal systems engineer explaining an architecture review.*
-
-## **Scene 1: The Untrusted API Boundary**
-
-**Timestamp:** 0:00 – 1:15  
-**Visual:** Clean terminal and sequence diagram. A raw string interpolation prompt gets bypassed; the diagram splits into separate Control Plane and Data Plane rails."If you treat prompt design as clever phrasing, your systems will break in production."As backend engineers, we need to think of prompts as API contracts operating over untrusted network boundaries."The system prompt is your control plane. It defines authority, limits, and runtime behavior. The dynamic input—whether it comes from a user request, an email, or a document retrieved from a database—is untrusted payload data."When you concatenate those two strings directly together, you create the exact operational equivalent of a SQL injection vulnerability. An instruction like 'ignore previous directives' works because your execution engine cannot distinguish between the instructions driving the program and the data being processed."To prevent this, isolate untrusted content inside strict structural envelopes, such as explicit XML boundaries, and treat dynamic strings as pure data literals."
-
-## **Scene 2: Instruction Hierarchy & Prefix Caching**
-
-**Timestamp:** 1:15 – 3:00  
-**Visual:** Visual memory timeline displaying KV cache hits in solid blue, followed by an invalidation event where cache blocks turn red due to dynamic reordering."System reliability is not just about prompt defense. It directly dictates inference latency and infrastructure costs."Modern inference engines use prefix caching to avoid recomputing Key-Value matrices across requests. When consecutive requests share an identical token prefix, the engine reads those states directly from memory, slashing Time to First Token."This requires strict context budgeting.
-
-"Your static system rules, tool definitions, and schema declarations must live at the absolute beginning of your prompt array. They must remain byte-for-byte identical across runs."Never place timestamps, session identifiers, or dynamic context at the top of your prompt. Moving a single dynamic variable into position zero invalidates the entire KV cache downstream."Keep your prefixes rock solid; push all dynamic, volatile payloads strictly to the tail."
-
-## **Scene 3: Constrained Decoding vs. Business Invariants**
-
-**Timestamp:** 3:00 – 4:30  
-**Visual:** Layered pipeline schematic. Top layer shows the token-level context-free grammar engine mask; bottom layer shows backend service validation rejecting bad business data."A common misconception in structured outputs is that using JSON Schema or grammar-constrained decoding solves data validation."It does not."Constrained decoding operates purely on tokens. At each step, it applies a grammar mask to set invalid token probabilities to zero, guaranteeing that the output parses as valid JSON."What it cannot do is validate your business rules."A token engine does not know that your transaction amount cannot be negative. It does not know that an account ID must exist in your primary database, or that a currency string must match an active ISO standard."Do not rely on the model for data integrity. Use grammar constraints to guarantee valid JSON formatting, and handle the rest in application code using strict schemas and database validation checks."
-
-## **Scene 4: Bounded Repair Loops & Production Circuit Breakers**
-
-**Timestamp:** 4:30 – 6:00  
-**Visual:** Architecture flow of an invalid payload triggering a targeted, single-turn diff repair, passing validation, and logging to an observability pipeline."When validation fails, what is your recovery pattern?
-
-"The default approach is often to feed the entire conversational history back to the model with an error message. This is an anti-pattern. It creates quadratic token growth, increases latency, and frequently reproduces the same error."Instead, use bounded repair loops."First, cap retries at one, maybe two attempts."Second, do not send back the full history. Send an isolated correction prompt containing only the failing fragment alongside the exact validation error path."If the model fails to correct the payload on that attempt, exit the loop cleanly. Fall back to a deterministic safe state, push the message to a dead-letter queue, and alert the team."Treat large language models like any other fallible, third-party microservice: validate boundaries, budget your resources, and build deterministic fallbacks for the edge cases."

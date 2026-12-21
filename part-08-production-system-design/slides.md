@@ -1,4 +1,4 @@
-# **Part 8: Production System Design**
+﻿# **Part 8: Production System Design**
 
 A comprehensive engineering study guide, architecture blueprint, failure lab, interview calibration rubric, and video narration script for senior backend engineers and engineering leaders.
 
@@ -257,32 +257,6 @@ Phase 3: Automated Canary Ramp (5% -> 25% -> 50% -> 100%)
 * Dynamic Fallback Path: In the event of an internal GPU cluster failure or hardware network partitions, circuit breakers trip within 250 milliseconds, immediately rerouting active ingress back to the managed external frontier API.  
 * Stateless Token Ingress: Keep sessions externalized in Redis clusters. Individual node crashes allow seamless generation retries on adjacent workers without loss of conversational continuity.
 
-# **Production Video Script & Visual Beat Sheet**
-
-```
-PRODUCTION RUNBOOK:
-Format: Technical Deep-Dive Video / Engineering Tutorial
-Pacing: Measured, deliberate, authoritative (approx. 130 words per minute)
-Visual Aesthetic: Minimalist technical dark mode, clear distributed systems diagrams, zero stock footage
-Target Runtime: ~07:00
-```
-
-## **Visual & Narration Alignment**
-
-| Timecode | Visual Beat (On-Screen Graphic) | Spoken Narration (Voiceover Script) |
-| :---- | :---- | :---- |
-| **0:00 \- 0:30** | Wide architectural block diagram showing the 7 core components previously covered: embeddings, tokenizers, chunking engines, vector stores, prompt pipelines, context windows, and rerankers. A glowing red box highlights the end-to-end wrapper: System Design. | Over the last seven modules, we broke down every mechanical component of applied machine learning—from token boundaries and vector spaces to context window limits. But when you wire these pieces together at scale, standard application designs break down. Welcome to production system design. |
-| **0:30 \- 1:00** | Clean typographic overlay displays the core thesis: "LLM System Design \= Distributed Systems \+ Memory Bandwidth Management." The screen cuts to a memory bus bottleneck visualization showing GPU High-Bandwidth Memory (HBM) maxing out. | If you treat an LLM like an ordinary REST service, your production infrastructure will fail. In traditional backend engineering, CPU and database locks are your primary constraints. In generative AI systems, you are constrained by GPU high-bandwidth memory and the physical latency of sequential token emissions. |
-| **1:00 \- 1:30** | A request hits an Envoy Gateway. An interactive decision tree fans out: Small queries fork left to a lightweight 8-billion parameter runtime; complex, long-context queries route right to an enterprise frontier cluster. | Production engineering starts at the edge. You cannot send every inbound prompt to your largest, most expensive model. You need a multi-tiered routing topology. In this architecture, an ultra-low-latency classification gateway evaluates the incoming query within fifteen milliseconds. |
-| **1:30 \- 2:15** | Animated flowchart showing incoming payloads being evaluated: Simple intent extraction bypasses the LLM pipeline for deterministic rules; medium synthesis routes to open weights; complex queries route to a frontier pool. A cost/latency counter ticks rapidly down from \$0.03/request to \$0.0004/request. | Simple extractions, formatting checks, and standard classifications are handled by small, distilled parameter models. Only complex synthesis, edge-case reasoning, and deep code transformations hit your primary tier. This single decision routinely cuts operational costs by seventy percent and drops average end-to-end latency by half. |
-| **2:15 \- 3:00** | An inference node is split into two halves: Left half labeled "Prefill (Compute Bound)", right half labeled "Decode (Memory Bound)". Waves of input tokens process simultaneously on the left; single tokens drip out sequentially on the right. | Next: capacity planning. LLM inference is split into two distinct operational phases: prefill and decode. Prefill is compute-bound—it ingests your entire prompt simultaneously, saturating your GPU cores. Decode is memory-bandwidth-bound—it emits tokens one by one, reading entire weight matrices from memory for every single character generated. |
-| **3:00 \- 3:45** | A dashboard gauge highlights "TTFT" (Time to First Token) and "TPOT" (Time Per Output Token). Red warning indicators flash as concurrency climbs and memory limits are reached. | Because these operational phases have different resource profiles, pairing them together on the same compute hardware causes queue stalls. We disaggregate them. We configure compute-heavy nodes for prefill, protecting your Time to First Token budgets, and route the streaming decode generation to memory-optimized GPU pools. |
-| **3:45 \- 4:30** | A diagram displays the Prefix Cache Radix Tree. Invariant system prompts turn solid dark blue (cached); changing user queries glow bright yellow (computed on the fly). Below, a hash key constructor breaks down. | Now let’s talk about caching. Exact string caching is essential, but it is dangerous if naive. If you only hash the input prompt text, you will leak data across user accounts. Every cache key must be cryptographically salted with the tenant ID, the permission role epoch, and the prompt version. |
-| **4:30 \- 5:15** | A split-screen recreation of Incident INC-88219. Left pane: Tenant A's private billing statement. Right pane: Tenant B querying general platform metrics and receiving Tenant A's confidential statement due to a stripped cache key. | This is what happened in our Failure Lab incident INC-88219. A development team stripped tenant metadata out of the cache key to improve global hit rates. The result? A catastrophic cross-tenant leak where an unprivileged customer received the cached analytical report of a Fortune 500 competitor. Never treat LLM caches as purely global. |
-| **5:15 \- 6:00** | A traffic splitter forks 100% of production traffic: 90% stays on the stable production pipeline (v1.0), 10% routes to a new model candidate (v1.1), while a shadow stream mirrors 100% to evaluate performance silently. | When you roll out a model or prompt upgrade, zero downtime requires active traffic shaping. Start with shadow traffic. Mirror live production requests to your new candidate pipeline, discarding the shadow outputs while measuring response consistency, token consumption, and structural validation rates. |
-| **6:00 \- 6:30** | A canary progression dashboard steps smoothly from 5% to 25%, to 50%, to 100%. An automatic circuit breaker trips on an injected schema error, rolling traffic back to 0% in under 200 milliseconds. | Once your shadow evaluation passes, deploy using canary slices. Shift two percent of real traffic, verify downstream metrics, and expand to ten, fifty, and one hundred percent. Decouple your dynamic routing rules from code deployments so that if error rates or response formats degrade, your circuit breakers can fail back instantly. |
-| **6:30 \- 7:00** | The camera pulls back to the full end-to-end production architecture: Gateway, Router, Disaggregated Queues, Isolated Caches, and Canary Deployments running in harmony. Fade to clean summary card. | When you treat generative models not as magical black boxes, but as memory-constrained, non-deterministic distributed systems, scaling them becomes predictable engineering. Master your routing, protect your memory queues, isolate your caches, and automate your failovers. That is how you build reliable software. |
-
 # **Implementation Blueprint Checklist for Engineering Leads**
 
 ```
@@ -306,4 +280,3 @@ Target Runtime: ~07:00
     [ ] Configure automated rollbacks tied to schema validation drops and TPOT degradation.
     [ ] Build externalized, provider-agnostic fallback paths to protect Core 99.95% SLAs.
 ```
-

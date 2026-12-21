@@ -1,4 +1,4 @@
-# **Part 1: AI & LLM Foundations (Expanded Study Guide, Deck & Voiceover Script)**
+﻿# **Part 1: AI & LLM Foundations (Expanded Study Guide, Deck)**
 
 Built for experienced software engineers (ICs and EMs) who know distributed systems, latency budgets, and APIs—and want to understand what actually happens inside an LLM without pretending to be an ML researcher.
 
@@ -103,12 +103,3 @@ After the final layer produces logits over the vocabulary, softmax turns them in
   * Latency split: Is 2s total completion or TTFT with streaming—and how big is the average prompt \+ retrieved context (prefill cost)?  
   * Actionability: Is this read-only triage/tagging or state-changing (refunds/routing), where schema validation and HITL gates are mandatory?  
   * Failure budget: What is the fallback when the primary model times out or rate-limits (cached taxonomy, keyword queue, or async worker)?
-
-# **Voiceover & Video Script (Target: \~6–7 Minutes, 5–6 YouTube Chapters)**
-
-* 0:00 — Hook & Paradigm Shift (Slides 1–2): "If you've spent years building backend services, your instinct is to treat correctness as a contract. LLMs break that instinct—not because they're magic, but because their core operation is a probability distribution over tokens. You don't need calculus to engineer around them; you need boundaries."  
-* 1:15 — Tokenization & Why IDs Break (Slide 3): "Before a model sees a single character, a tokenizer chops it into subword IDs. That's why error codes like ERR\_504\_GW split awkwardly, why code and JSON eat context faster than you expect, and why counting letters is a classic LLM party trick."  
-* 2:30 — Prefill, Decode & TTFT (Slide 4): "Every request has two phases. Prefill chews through your prompt in parallel to build the KV cache—that drives Time to First Token. Decode spits out one token at a time, mostly bottlenecked by memory bandwidth. Stuffing 50k tokens of raw docs into every call hurts both latency and concurrency."  
-* 4:00 — Embeddings & Decoding Knobs (Slides 5–6): "Embeddings turn text into coordinates for similarity, not truth. And setting temperature to zero helps, but it doesn't turn a GPU cluster into a deterministic SQL engine."  
-* 5:15 — Failure Lab & Interview Takeaway (Slides 7–8): "Most production LLM outages aren't 'model hallucinations'—they're retry storms, unbounded prompts, and missing fallbacks. Wire your evals and circuit breakers first."
-
